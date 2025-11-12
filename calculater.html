@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Interactive Color Calculator</title>
+  <style>
+    :root{
+      --bg1: #0f172a;
+      --accent-a: #7c3aed;
+      --accent-b: #06b6d4;
+      --accent-c: #ff7ab6;
+      --pressed: #ffffff33;
+    }
+    *{box-sizing:border-box;}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;display:flex;align-items:center;justify-content:center;background:var(--bg1);color:#fff;}
+    .calc{width:380px;background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);border-radius:16px;padding:20px;box-shadow:0 0 20px rgba(0,0,0,0.4);}
+    .screen{height:70px;border-radius:10px;background:rgba(255,255,255,0.1);display:flex;flex-direction:column;justify-content:center;align-items:flex-end;padding:10px;margin-bottom:12px;}
+    .small{font-size:14px;opacity:0.7;}
+    .big{font-size:36px;font-weight:700;}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+    .btn{height:70px;border:none;border-radius:12px;cursor:pointer;font-size:20px;font-weight:700;transition:background 0.2s,transform 0.1s;}
+    .btn:active{transform:translateY(2px);}
+    .num{background:linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.05));color:white;}
+    .op{background:linear-gradient(180deg,var(--accent-a),var(--accent-b));color:white;}
+    .equal{background:linear-gradient(90deg,#ffd86b,#ff7ab6);color:black;}
+    .clear{background:linear-gradient(90deg,#ff9a9e,#fecfef);color:black;}
+    .zero{grid-column:1/3;}
+    /* pressed animation */
+    .btn.clicked{
+      background:var(--pressed);
+      box-shadow:0 0 20px var(--accent-b);
+    }
+    @media (max-width:420px){
+      .calc{width:95vw;padding:14px}
+      .btn{height:58px;font-size:18px}
+      .big{font-size:30px}
+    }
+  </style>
+</head>
+<body>
+  <main class="calc">
+    <div class="screen">
+      <div class="small" id="expr"></div>
+      <div class="big" id="disp">0</div>
+    </div>
+    <div class="grid" id="keys">
+      <button class="btn clear" data-val="C">C</button>
+      <button class="btn num" data-val="%">%</button>
+      <button class="btn num" data-val="⌫">⌫</button>
+      <button class="btn op" data-val="/">÷</button>
+
+      <button class="btn num" data-val="7">7</button>
+      <button class="btn num" data-val="8">8</button>
+      <button class="btn num" data-val="9">9</button>
+      <button class="btn op" data-val="*">×</button>
+
+      <button class="btn num" data-val="4">4</button>
+      <button class="btn num" data-val="5">5</button>
+      <button class="btn num" data-val="6">6</button>
+      <button class="btn op" data-val="-">−</button>
+
+      <button class="btn num" data-val="1">1</button>
+      <button class="btn num" data-val="2">2</button>
+      <button class="btn num" data-val="3">3</button>
+      <button class="btn equal" data-val="=">=</button>
+
+      <button class="btn num zero" data-val="0">0</button>
+      <button class="btn num" data-val=".">.</button>
+      <button class="btn op" data-val="+">+</button>
+    </div>
+  </main>
+
+<script>
+  // Basic calculator logic with brief visual press effect
+  const disp = document.getElementById('disp');
+  const expr = document.getElementById('expr');
+  const keys = document.getElementById('keys');
+
+  let state = '';
+
+  function isOp(c){ return ['+','-','*','/'].includes(c); }
+
+  function safeEvalExpr(s){
+    // Tokenize
+    const tokens = [];
+    let num = '';
+    for (let ch of s){
+      if ((ch >= '0' && ch <= '9') || ch === '.') num += ch;
+      else if (isOp(ch)){
+        if (num) { tokens.push(num); num = ''; }
+        tokens.push(ch);
+      }
+    }
+    if (num) tokens.push(num);
+
+    // Shunting-yard -> RPN
+    const prec = { '+':1, '-':1, '*':2, '/':2 };
+    const out = [];
+    const ops = [];
+    for (const t of tokens){
+      if (!isOp(t)) out.push(t);
+      else {
+        while (ops.length && prec[ops[ops.length-1]] >= prec[t]) out.push(ops.pop());
+        ops.push(t);
+      }
+    }
+    while (ops.length) out.push(ops.pop());
+
+    // Evaluate RPN
+    const stack = [];
+    for (const t of out){
+      if (!isOp(t)) stack.push(Number(t));
+      else {
+        const b = stack.pop(); const a = stack.pop();
+        if (a === undefined || b === undefined) throw new Error('Invalid');
+        let r;
+        switch(t){
+          case '+': r = a + b; break;
+          case '-': r = a - b; break;
+          case '*': r = a * b; break;
+          case '/': r = b === 0 ? Infinity : a / b; break;
+        }
+        stack.push(r);
+      }
+    }
+    if (stack.length !== 1) throw new Error('Invalid');
+    return Math.round((stack[0] + Number.EPSILON) * 1e12) / 1e12;
+  }
+
+  function updateDisplay(){
+    expr.textContent = state || '';
+    try {
+      if (state && !isOp(state.slice(-1))) {
+        const val = safeEvalExpr(state);
+        disp.textContent = String(val);
+      } else {
+        disp.textContent = state ? state.slice(-1) : '0';
+      }
+    } catch (e) {
+      disp.textContent = 'Err';
+    }
+  }
+
+  // Button click handling with visual pressed effect
+  keys.addEventListener('click', e => {
+    const btn = e.target.closest('.btn');
+    if (!btn) return;
+    const v = btn.dataset.val;
+
+    // visual press color change
+    btn.classList.add('clicked');
+    setTimeout(() => btn.classList.remove('clicked'), 150);
+
+    if (v === 'C') { state = ''; updateDisplay(); return; }
+    if (v === '⌫') { state = state.slice(0, -1); updateDisplay(); return; }
+    if (v === '%') {
+      // percentage on last number
+      const lastOp = Math.max(state.lastIndexOf('+'), state.lastIndexOf('-'), state.lastIndexOf('*'), state.lastIndexOf('/'));
+      const before = state.slice(0, lastOp + 1);
+      const lastNum = state.slice(lastOp + 1);
+      if (!lastNum) return;
+      const n = Number(lastNum);
+      if (Number.isFinite(n)) { state = before + String(n / 100); updateDisplay(); }
+      return;
+    }
+    if (v === '=') {
+      try {
+        if (!state) return;
+        while (isOp(state.slice(-1))) state = state.slice(0, -1);
+        const result = safeEvalExpr(state);
+        state = String(result);
+        updateDisplay();
+      } catch (err) { disp.textContent = 'Err'; }
+      return;
+    }
+
+    // numbers / dot / operators
+    if (v >= '0' && v <= '9') { state += v; updateDisplay(); return; }
+    if (v === '.') {
+      const lastOp = Math.max(state.lastIndexOf('+'), state.lastIndexOf('-'), state.lastIndexOf('*'), state.lastIndexOf('/'));
+      const cur = state.slice(lastOp + 1);
+      if (!cur.includes('.')) {
+        if (!cur) state += '0';
+        state += '.';
+        updateDisplay();
+      }
+      return;
+    }
+    if (isOp(v)) {
+      if (!state && v === '-') { state = '-'; updateDisplay(); return; }
+      if (state) {
+        if (isOp(state.slice(-1))) state = state.slice(0, -1) + v;
+        else state += v;
+        updateDisplay();
+      }
+      return;
+    }
+  });
+
+  // keyboard support
+  window.addEventListener('keydown', e => {
+    if (e.key >= '0' && e.key <= '9') document.querySelector(`.btn[data-val="${e.key}"]`)?.click();
+    else if (e.key === '.') document.querySelector(`.btn[data-val="."]`)?.click();
+    else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); document.querySelector(`.btn[data-val="="]`)?.click(); }
+    else if (e.key === 'Backspace') document.querySelector(`.btn[data-val="⌫"]`)?.click();
+    else if (e.key === 'Escape') document.querySelector(`.btn[data-val="C"]`)?.click();
+    else if (['+','-','*','/'].includes(e.key)) document.querySelector(`.btn[data-val="${e.key}"]`)?.click();
+  });
+
+  updateDisplay();
+</script>
+</body>
+</html>

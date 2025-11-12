@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ayushmaan Singh — Portfolio</title>
+
+  <style>
+    /* ====== RESET / BASE ====== */
+    :root{
+      --bg:#f6fbfb;
+      --card:#ffffff;
+      --accent:#0bb39a;
+      --muted:#6b7280;
+      --glass: rgba(255,255,255,0.7);
+      --shadow: 0 8px 24px rgba(13,38,59,0.08);
+      --radius: 14px;
+      --max-width: 1100px;
+      --gradient: linear-gradient(135deg,#17c3b2 0%, #0bb39a 100%);
+      --accent-dark: #08997e;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      background: var(--bg);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      font-size:16px;
+      padding:32px 20px;
+      display:flex;
+      justify-content:center;
+    }
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+      margin:0 auto;
+    }
+
+    /* ====== HEADER ====== */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:28px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;
+      height:56px;
+      border-radius:12px;
+      background:var(--gradient);
+      color:white;
+      display:grid;
+      place-items:center;
+      font-weight:700;
+      font-size:20px;
+      box-shadow: var(--shadow);
+    }
+    .name-tag{
+      display:flex;
+      flex-direction:column;
+    }
+    .name{
+      font-size:18px;
+      font-weight:700;
+      letter-spacing:0.2px;
+    }
+    .tagline{
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    nav{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    nav a{
+      text-decoration:none;
+      color:var(--muted);
+      font-weight:600;
+      padding:8px 12px;
+      border-radius:10px;
+    }
+    nav a:hover{ color:var(--accent-dark); background:rgba(11,179,154,0.06) }
+
+    .cta{
+      background:var(--gradient);
+      color:white;
+      padding:10px 14px;
+      border-radius:10px;
+      font-weight:700;
+      text-decoration:none;
+      box-shadow: 0 8px 18px rgba(11,179,154,0.14);
+    }
+
+    /* ====== HERO / ABOUT ====== */
+    .hero{
+      background: linear-gradient(180deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.4) 100%), url('') no-repeat center/cover;
+      padding:28px;
+      border-radius: var(--radius);
+      display:grid;
+      grid-template-columns: 260px 1fr;
+      gap:24px;
+      box-shadow: var(--shadow);
+      align-items:center;
+      margin-bottom:22px;
+      background-color:var(--card);
+    }
+    .profile{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:12px;
+      text-align:center;
+    }
+    .profile img{
+      width:200px;
+      height:200px;
+      border-radius:16px;
+      object-fit:cover;
+      border:6px solid rgba(11,179,154,0.08);
+      box-shadow: 0 10px 30px rgba(6,34,30,0.06);
+      background:#e6f6f1;
+    }
+    .profile h2{ margin:0; font-size:20px; }
+    .links{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+
+    .about{
+      padding:6px 6px 6px 0;
+    }
+    .about h1{ margin:0; font-size:28px; }
+    .about p{ margin-top:10px; color:var(--muted); font-size:15px; }
+
+    /* ====== GRID: Skills + Projects ====== */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:20px;
+      margin-bottom:22px;
+    }
+    .card{
+      background:var(--card);
+      padding:18px;
+      border-radius:14px;
+      box-shadow: var(--shadow);
+    }
+    .card h3{ margin:0 0 12px 0; font-size:18px; }
+    .skills-list{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .skill{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+    .skill .meta{ font-weight:700; color:#0f172a; }
+    .bar{
+      flex:1;
+      height:10px;
+      background:#eef5f4;
+      border-radius:8px;
+      overflow:hidden;
+      margin-left:12px;
+    }
+    .bar > i{
+      display:block;
+      height:100%;
+      background:var(--gradient);
+      border-radius:8px;
+      width:40%;
+      transition:width .8s cubic-bezier(.2,.9,.2,1);
+    }
+
+    /* ====== PROJECTS ====== */
+    .projects-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+    .project{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      padding:10px;
+      border-radius:12px;
+      border:1px solid rgba(15,23,42,0.04);
+      background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4));
+    }
+    .project img{ width:110px; height:80px; object-fit:cover; border-radius:8px; }
+    .project .pmeta h4{ margin:0; font-size:15px;}
+    .project .pmeta p{ margin:6px 0 0 0; color:var(--muted); font-size:13px; }
+
+    /* ====== RESUME + CONTACT ====== */
+    .resume-row{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .download{
+      background:transparent;
+      border:2px solid var(--accent);
+      color:var(--accent-dark);
+      padding:10px 14px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:700;
+    }
+    .contact{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+    .contact .info{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .contact form{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    input,textarea{
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid rgba(15,23,42,0.06);
+      font-size:14px;
+    }
+    button.primary{
+      background:var(--gradient);
+      color:white;
+      border:0;
+      padding:10px 12px;
+      border-radius:10px;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    /* ====== FOOTER ====== */
+    footer{
+      text-align:center;
+      color:var(--muted);
+      margin-top:18px;
+      font-size:14px;
+    }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width:900px){
+      .grid{ grid-template-columns:1fr; }
+      .projects-grid{ grid-template-columns:1fr; }
+      .hero{ grid-template-columns: 1fr; text-align:center; }
+      nav{ display:none; }
+      header{ flex-direction:column; align-items:flex-start; gap:14px; }
+      .contact{ grid-template-columns:1fr; }
+      .profile img{ width:180px; height:180px; }
+    }
+
+    /* small reveal animation */
+    .reveal{ opacity:0; transform:translateY(8px); transition:opacity .6s ease, transform .6s ease; }
+    .reveal.show{ opacity:1; transform:none; }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">AS</div>
+        <div class="name-tag">
+          <div class="name">Ayushmaan Singh</div>
+          <div class="tagline">Computer Science undergraduate · Full-stack dev</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#resume">Resume</a>
+      </nav>
+    </header>
+
+    <!-- HERO / ABOUT -->
+    <section class="hero card">
+      <div class="profile reveal" id="profile">
+        <!-- Put your profile image in "assets/profile.jpg" or change src -->
+        <img src="assets/profile.jpg" alt="Ayushmaan Singh — profile" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect rx=%2216%22 width=%22200%22 height=%22200%22 fill=%22%23e6f6f1%22 /><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23555%22 font-family=%22Arial%22 font-size=%2236%22>AS</text></svg>'">
+        <h2>Ayushmaan Singh</h2>
+        <div class="links">
+          <a href="mailto:thakurayushmaan734@gmail.com" title="Email">✉️</a>
+          <a href="tel:+918739029166" title="Phone">📞</a>
+          <a href="https://github.com/ayushsingh721" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/ayushmaan-singh-b3152b2ab/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="about reveal" id="about">
+        <h1>Hello — I'm Ayushmaan</h1>
+        <p>
+          I’m a Computer Science undergraduate from Galgotias University (2024–2027), passionate about building web applications and
+          data-driven projects. Skilled in full-stack development, I enjoy designing user-friendly apps and working with modern stacks.
+          Currently seeking internships and entry-level opportunities.
+        </p>
+
+        <div style="margin-top:16px;" class="resume-row">
+          <a class="download" id="dlResume" href="resume.pdf" download>Download Resume (PDF)</a>
+          <a class="cta" href="#contact">Hire / Contact Me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS + PROJECTS -->
+    <div class="grid">
+      <div class="card reveal" id="skills">
+        <h3>Skills</h3>
+        <div class="skills-list">
+          <div class="skill"><span class="meta">HTML & CSS</span><div class="bar"><i style="width:92%"></i></div></div>
+          <div class="skill"><span class="meta">JavaScript</span><div class="bar"><i style="width:82%"></i></div></div>
+          <div class="skill"><span class="meta">React.js</span><div class="bar"><i style="width:78%"></i></div></div>
+          <div class="skill"><span class="meta">Node.js & Backend</span><div class="bar"><i style="width:74%"></i></div></div>
+          <div class="skill"><span class="meta">Python</span><div class="bar"><i style="width:70%"></i></div></div>
+          <div class="skill"><span class="meta">Databases (MySQL / MongoDB)</span><div class="bar"><i style="width:68%"></i></div></div>
+        </div>
+      </div>
+
+      <div class="card reveal" id="projects">
+        <h3>Projects</h3>
+        <div class="projects-grid">
+          <div class="project">
+            <img src="assets/project-youtube.jpg" alt="YouTube Analyser" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22110%22 height=%2280%22><rect width=%22110%22 height=%2280%22 rx=%228%22 fill=%22%23f0f7f6%22 /></svg>'">
+            <div class="pmeta">
+              <h4>YouTube Video Analyser</h4>
+              <p>Tool to extract, process & analyze YouTube video data using YouTube Data API v3 and NLP techniques. (Python)</p>
+            </div>
+          </div>
+
+          <div class="project">
+            <img src="assets/project-blogger.jpg" alt="Blogger Stop" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22110%22 height=%2280%22><rect width=%22110%22 height=%2280%22 rx=%228%22 fill=%22%23f7f1ff%22 /></svg>'">
+            <div class="pmeta">
+              <h4>Blogger Stop</h4>
+              <p>Blogging platform to publish and interact with blogs. Built with React.js, Node.js and MySQL.</p>
+            </div>
+          </div>
+
+          <!-- Add more project cards similarly -->
+        </div>
+      </div>
+    </div>
+
+    <!-- RESUME / CERTIFICATES / EDUCATION -->
+    <div class="grid">
+      <div class="card reveal">
+        <h3>Education</h3>
+        <p style="color:var(--muted); margin:0">
+          <strong>B.Tech in CSE</strong> — Galgotias University, Greater Noida (2024–2027)<br>
+          Class XII — M.S.A. Inter College (2022) · Class X — M.S.A. Inter College (2020)
+        </p>
+
+        <hr style="margin:14px 0; border:none; height:1px; background:rgba(15,23,42,0.04)">
+
+        <h3>Certificates & Achievements</h3>
+        <ul style="margin:6px 0 0 18px; color:var(--muted)">
+          <li>AI For Beginners — HP LIFE (2025)</li>
+          <li>Developer & Technology — Accenture UK (Forage, 2025)</li>
+          <li>Completed multiple technical projects using modern frameworks</li>
+        </ul>
+      </div>
+
+      <div class="card reveal" id="resume">
+        <h3>Resume</h3>
+        <p style="color:var(--muted); margin-top:0">
+          Click the button to download the resume PDF file.
+        </p>
+        <div style="margin-top:12px">
+          <a class="download" href="resume.pdf" download>Download Resume (PDF)</a>
+        </div>
+
+        <hr style="margin:14px 0; border:none; height:1px; background:rgba(15,23,42,0.04)">
+
+        <h3>Languages</h3>
+        <p style="color:var(--muted); margin-top:0">Hindi (Native) · English (Fluent)</p>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <section class="card reveal" id="contact">
+      <h3>Contact</h3>
+      <div class="contact">
+        <div class="info">
+          <p style="margin:0"><strong>Location:</strong> Ayodhya, Uttar Pradesh</p>
+          <p style="margin:0"><strong>Phone:</strong> <a href="tel:+918739029166">+91-8739029166</a></p>
+          <p style="margin:0"><strong>Email:</strong> <a href="mailto:thakurayushmaan734@gmail.com">thakurayushmaan734@gmail.com</a></p>
+          <p style="margin:0"><strong>GitHub:</strong> <a href="https://github.com/ayushsingh721" target="_blank">github.com/ayushsingh721</a></p>
+        </div>
+
+        <form id="contactForm" onsubmit="return false;">
+          <input type="text" id="name" placeholder="Your name" required>
+          <input type="email" id="email" placeholder="Your email" required>
+          <textarea id="message" rows="5" placeholder="Message" required></textarea>
+          <div style="display:flex; gap:8px">
+            <button class="primary" onclick="sendMessage()">Send Message</button>
+            <button class="download" onclick="downloadVCard()">Save Contact</button>
+          </div>
+          <small id="formStatus" style="color:var(--muted)"></small>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Ayushmaan Singh · Built with HTML & CSS · Email: thakurayushmaan734@gmail.com
+    </footer>
+  </div>
+
+  <script>
+    // small helpers: smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href.length > 1){
+          e.preventDefault();
+          const el = document.querySelector(href);
+          if(el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(r=>obs.observe(r));
+
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // contact form: client-only demo
+    function sendMessage(){
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const status = document.getElementById('formStatus');
+
+      if(!name || !email || !message){ status.textContent = 'Please fill all fields.'; return; }
+
+      // demo: show success message (no backend attached)
+      status.style.color = 'green';
+      status.textContent = 'Thanks, your message is ready to be sent. (Demo – no backend configured)';
+      // clear
+      setTimeout(()=>{ status.textContent=''; document.getElementById('contactForm').reset(); }, 2500);
+    }
+
+    // download vCard (quick contact save)
+    function downloadVCard(){
+      const vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'FN:Ayushmaan Singh',
+        'TEL;TYPE=WORK,VOICE:+918739029166',
+        'EMAIL:thakurayushmaan734@gmail.com',
+        'ADR:;;Ayodhya;Uttar Pradesh;India',
+        'END:VCARD'
+      ].join('\\n');
+      const blob = new Blob([vcard], {type:'text/vcard'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Ayushmaan_Singh.vcf';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    // small progressive enhancement: animate skill bars after reveal
+    const skillSections = document.querySelectorAll('.skills-list .bar i');
+    const skillObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(ent=>{
+        if(ent.isIntersecting){
+          const el = ent.target;
+          // width already in inline style; re-trigger transition
+          el.style.width = el.style.width;
+        }
+      });
+    }, { threshold: 0.2 });
+    skillSections.forEach(s=>skillObserver.observe(s));
+
+  </script>
+</body>
+</html>
